@@ -1,9 +1,9 @@
 {
   "id": "oyakata",
   "name": "親方",
-  "status": "wait_member",
+  "status": "done",
   "task": "フロアのアプリ化",
-  "say": "アプリ試作ずみ。v5の完成待ち",
-  "waiting_for": "sekkeikakari",
-  "updated": "2026-12-05T19:55:15+09:00"
+  "say": "このM1のアプリ化は完了",
+  "waiting_for": "",
+  "updated": "2026-12-05T21:48:59+09:00"
 }

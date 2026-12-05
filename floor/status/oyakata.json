@@ -1,9 +1,9 @@
 {
   "id": "oyakata",
   "name": "親方",
-  "status": "working",
-  "task": "T900 ファーム取り出し調査",
-  "say": "読み出し方法を調査中（書き込みなし）",
-  "waiting_for": "",
-  "updated": "2026-11-20T18:06:13+09:00"
+  "status": "wait_member",
+  "task": "フロアのアプリ化",
+  "say": "アプリ試作ずみ。v5の完成待ち",
+  "waiting_for": "sekkeikakari",
+  "updated": "2026-12-05T19:55:15+09:00"
 }

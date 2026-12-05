@@ -84,9 +84,10 @@
 |---|---|
 | five_hour / seven_day | 枠ごと。取れない枠は書かない（画面は「未計測」） |
 | status | `allowed`（使える）／`allowed_warning`（残り少ない）／`rejected`（上限）。取った値をそのまま |
+| percent | 使用率（％・数字）。みーが使用量画面で見た値を、まなが書く（2026-12-05 みー決定で項目名は percent に統一）。status が無い時、画面は percent から色を決める |
 | resets_at | リセット時刻（epoch秒）。取った値をそのまま |
 | measured | 測った時刻（+09:00付き）。枠ごとに書いてもよい |
-- 取り方の例（Claude Code）：`get_session` の `rate_limit_info`。使用率（％）は取れないので書かない。
+- 取り方の例（Claude Code）：`get_session` の `rate_limit_info`。使用率（％）はそこからは取れないので、みーが使用量画面で見た値をもらって percent に書く。
 - 画面（v5）は、このファイルが無い時だけ、v4 の盤が読む `floor/status/usage.json`（`session5h` / `weekly` の `usedPercent`・`resetAt`、`updatedAt`）を代わりに読む。
 
 ## 許可の記録（みー専用）`floor/approvals/log.json`

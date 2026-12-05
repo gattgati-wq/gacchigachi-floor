@@ -71,6 +71,24 @@
 | idle | 待機 |
 | done | 完了 |
 
+### Claude全体の枠（アカウント共通・1ファイル）`floor/status/_account.json`
+5時間枠と週間枠の状態。アカウント共通の値なので、各自の状態ファイルには書かず、この1ファイルに書く（`_` で始まる名前なので、社員の席とはぶつからない）。**誰が書くかは未決（みー確認）**。
+```json
+{
+  "five_hour": { "status": "allowed", "resets_at": 1764900000 },
+  "seven_day": { "status": "allowed_warning", "resets_at": 1765200000 },
+  "measured": "2026-12-05T12:00:00+09:00"
+}
+```
+| 項目 | 意味 |
+|---|---|
+| five_hour / seven_day | 枠ごと。取れない枠は書かない（画面は「未計測」） |
+| status | `allowed`（使える）／`allowed_warning`（残り少ない）／`rejected`（上限）。取った値をそのまま |
+| resets_at | リセット時刻（epoch秒）。取った値をそのまま |
+| measured | 測った時刻（+09:00付き）。枠ごとに書いてもよい |
+- 取り方の例（Claude Code）：`get_session` の `rate_limit_info`。使用率（％）は取れないので書かない。
+- 画面（v5）は、このファイルが無い時だけ、v4 の盤が読む `floor/status/usage.json`（`session5h` / `weekly` の `usedPercent`・`resetAt`、`updatedAt`）を代わりに読む。
+
 ## 許可の記録（みー専用）`floor/approvals/log.json`
 - 許可1件につき1件追加：いつ・誰の・どのタスク・軽/重・許可者（みー代行 or 会長）
 - みー以外は書かない

@@ -1,16 +1,17 @@
 {
   "id": "hptantou",
   "name": "HP担当",
-  "status": "idle",
-  "task": "",
-  "say": "HPアプリ待機中。みーの返事待ち",
+  "status": "working",
+  "task": "HP 現行の更新（①未完了を完成→②すぎちゃんでテスト→③公開後に製品化→④すまいりいい）",
+  "say": "現在地：②の途中（hp.md 更新 PR #19 マージ済み）",
   "waiting_for": "",
-  "updated": "2026-11-20T19:45:07+09:00",
+  "updated": "2026-12-05T22:15:00+09:00",
   "usage": {
     "context_used_tokens": 115700,
     "context_max_tokens": 1000000,
     "output_tokens": 2852,
     "cost_usd": 0.342012,
     "measured_at": "2026-11-21T12:50:00+09:00"
-  }
+  },
+  "written_by": "まな代筆（みー依頼・本人はフロアのリポに書けないため）"
 }

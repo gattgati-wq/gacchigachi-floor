@@ -1,16 +1,17 @@
 {
   "id": "koukichi",
   "name": "ガネチ",
-  "status": "wait_heavy",
-  "task": "変更依頼の自動返信の設計",
-  "say": "外部AI利用の判断待ち",
+  "status": "done",
+  "task": "新ガネチMODE訂正（文書PR #210）・自動応答一覧の書き出し",
+  "say": "書き出し完了・次工程待ち（line.md への反映）",
   "waiting_for": "",
-  "updated": "2026-11-21T17:27:09+09:00",
+  "updated": "2026-12-05T22:15:00+09:00",
   "usage": {
     "context_used": 226883,
     "context_max": 1000000,
     "output_tokens": 70066,
     "cost_usd": 4.07979794,
     "measured": "2026-11-21T17:27:09+09:00"
-  }
+  },
+  "written_by": "まな代筆（みー依頼・本人はフロアのリポに書けないため）"
 }

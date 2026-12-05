@@ -1,0 +1,12 @@
+{
+  "five_hour": {
+    "percent": 22,
+    "resets_at": 1796475600
+  },
+  "seven_day": {
+    "percent": 16,
+    "resets_at": 1796828400
+  },
+  "measured": "2026-12-05T21:37:00+09:00",
+  "source": "みーが使用量画面で確認した値を、まなが書いた"
+}

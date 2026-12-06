@@ -37,6 +37,8 @@ body.small .wrap{max-width:447px}
 body.small .big{display:none}
 body.small td,body.small th{padding:2px 5px;font-size:12px}
 body.small .cap{min-width:0}
+body.small td.nm{width:1%}
+body.small td.capcell{width:99%}
 body.small .stbadge{display:none}
 body.small .bar{height:8px}
 body.small .acc{grid-template-columns:1fr 1fr}
@@ -59,9 +61,9 @@ body.large .small-only{display:none}
 </head>
 <body class="small">
 <div class="wrap">
-<div class="top"><h1>フロア</h1><span id="at" class="muted"></span><span class="sp"></span><button id="rf" type="button">更新</button><button id="md" type="button">大きく詳しく</button></div>
+<div class="top"><h1>フロア</h1><span id="at" class="muted"></span><span class="sp"></span><button id="rf" type="button">更新</button><button id="md" type="button">大</button></div>
 <div class="acc" id="acc"></div>
-<table><thead><tr><th>名札</th><th class="big">状態</th><th class="big">言うこと</th><th class="big">待ち</th><th class="big">更新</th><th>容量</th></tr></thead><tbody id="rows"></tbody></table>
+<table><thead><tr><th>名札</th><th class="big">状態</th><th class="big">言うこと</th><th class="big">待ち</th><th class="big">更新</th><th class="capcell">容量</th></tr></thead><tbody id="rows"></tbody></table>
 <div class="legend big" id="legend"></div>
 <p class="muted big">開いた時と毎分、GitHub の main のファイルを読み直す。容量は各自の自己申告（無ければ「未計測」）。</p>
 </div>
@@ -118,7 +120,7 @@ function win(name,w,measured){
   const word={allowed:"使える",allowed_warning:"残り少ない",rejected:"上限"}[st]||st||"状態不明";
   const r=reset?(reset>Date.now()?`リセットまで ${left(reset-Date.now())}`:"リセット時刻を過ぎた"):"リセット時刻 不明";
   const bar=pct!=null?`<div class="bar ${c}-b${old?" stale":""}"><i class="tot" style="width:${Math.min(100,pct)}%"></i></div>`:"";
-  return `<div class="${c}"><div class="h"><b>${name}</b><span>${pct!=null?pct+"% ":""}${esc(word)}</span></div>${bar}<div class="muted big">${r}${m?` ／ 測定 ${t(m)}`:""}${old?"（古い）":""}</div></div>`;
+  return `<div class="${c}"><div class="h"><b>${name}</b><span>${pct!=null?pct+"% ":""}${esc(word)}${old?"（古い）":""}</span></div>${bar}<div class="muted big">${r}${m?` ／ 測定 ${t(m)}`:""}${old?"（古い）":""}</div></div>`;
 }
 function acc(a,u){
   if(a) return win("5時間枠",a.five_hour,a.measured)+win("週間枠",a.seven_day,a.measured);
@@ -138,7 +140,7 @@ function legend(){
 /* 表示の切替：小さい（基準＝実寸10×8cm≒447×357px・絞る）／大きい（詳しく）。ボタンだけで切り替える（幅の自動切替はしない） */
 function mode(m,save){
   document.body.className=m;
-  document.getElementById("md").textContent=m==="small"?"大きく詳しく":"小さく絞る";
+  document.getElementById("md").textContent=m==="small"?"大":"小";
   if(save){try{localStorage.setItem("floorMode",m)}catch(e){}}
 }
 document.getElementById("md").addEventListener("click",()=>mode(document.body.className==="small"?"large":"small",true));
@@ -165,7 +167,7 @@ async function refresh(){
       <td class="big" data-k="言うこと">${esc(s&&(s.say||s.task)||"—")}</td>
       <td class="big" data-k="待ち">${esc(s&&s.waiting_for||"—")}</td>
       <td class="big" data-k="更新">${s&&s.updated?t(Date.parse(s.updated)):"—"}</td>
-      <td data-k="容量">${cap(s)}</td></tr>`}).join("");
+      <td class="capcell" data-k="容量">${cap(s)}</td></tr>`}).join("");
   const e=document.getElementById("at"); e.className="muted"; e.textContent=t(Date.now());
 }
 document.getElementById("rf").addEventListener("click",refresh);

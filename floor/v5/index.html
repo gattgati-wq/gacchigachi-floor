@@ -30,12 +30,15 @@ th{font-size:11px;color:var(--mu);font-weight:400;border-bottom:1px solid var(--
 td{border-bottom:1px solid var(--line)}
 tr.stall td{background:rgba(255,92,108,.16)}
 .nm{font-weight:700;white-space:nowrap}
+td[data-k="待ち"]{white-space:nowrap}
+.say{white-space:normal;overflow-wrap:anywhere;word-break:break-word} /* 言うこと：長い時は改行して全部出す（切り捨てない） */
 .pc{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12px}
 .cap{display:flex;align-items:center;gap:6px;min-width:130px}.cap .bar{flex:1}
 /* 小さい表示：実寸10×8cm＝約447×357px。絞る：名札・バー・総合％・止まりの印だけ */
 body.small .wrap{max-width:447px}
 body.small .big{display:none}
 body.small td,body.small th{padding:2px 5px;font-size:12px}
+body.large .cap{min-width:440px}
 body.small .cap{min-width:0}
 body.small td.nm{width:1%}
 body.small td.capcell{width:99%}
@@ -54,6 +57,7 @@ body.large .small-only{display:none}
 .sw.tot{background:var(--pink)}.sw.hand{background:var(--w-hand)}.sw.auto{background:var(--w-auto)}.sw.free{background:var(--track)}
 @media (max-width:640px){
   body.large thead{display:none} body.large table,body.large tbody,body.large tr,body.large td{display:block}
+  body.large .cap{min-width:0}
   body.large tr{border-bottom:1px solid var(--line);padding:4px 0} body.large td{border:0;padding:1px 4px}
   body.large td[data-k]:before{content:attr(data-k) "：";color:var(--mu);font-size:12px}
 }
@@ -75,6 +79,10 @@ const OLD_MS=24*3600e3;       /* 測った時刻がこれより古い＝灰色 *
 const LABEL={working:"作業中",wait_light:"許可待ち（軽）",wait_heavy:"許可待ち（重）",wait_member:"人待ち",idle:"待機",done:"完了"};
 const ORDER={wait_light:0,wait_heavy:0,wait_member:0,working:1,idle:2,done:3};
 
+/* 待ち：ローマ字のIDではなく日本語の通称で出す（すぎちゃん決定）。表に無いIDは、名簿の名前→無ければそのまま */
+const WAITNAME={kaicho:"社長",sugi:"社長",sugichan:"社長",mi:"みー",mii:"みー",koukichi:"こー吉",oyakata:"親方"};
+let MEM={};
+const waitName=v=>{ if(!v) return "—"; return String(v).split(/[,、\s]+/).filter(Boolean).map(x=>WAITNAME[x]||(MEM[x]&&(MEM[x].name||MEM[x].title))||x).join("・") };
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const t=ms=>new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}).format(ms);
 const left=ms=>{const m=Math.round(ms/60e3);return m<60?`${m}分`:m<1440?`${Math.floor(m/60)}時間${m%60}分`:`${Math.floor(m/1440)}日${Math.floor(m%1440/60)}時間`};
@@ -159,13 +167,14 @@ async function refresh(){
   if(!d){ const e=document.getElementById("at"); e.textContent="読み込めんかった（前の表示のまま）"; e.className="err"; return }
   document.getElementById("acc").innerHTML=acc(d.a,d.u);
   const rows=d.mem.map((m,i)=>({m,s:d.st[i]})).sort((x,y)=>(stalled(y.s)-stalled(x.s))||((ORDER[x.s&&x.s.status]??4)-(ORDER[y.s&&y.s.status]??4)));
+  MEM=Object.fromEntries(d.mem.map(m=>[m.id,m]));
   document.getElementById("legend").innerHTML=legend();
   document.getElementById("rows").innerHTML=rows.map(({m,s})=>{
     const sl=stalled(s);
     return `<tr class="${sl?"stall":""}"><td class="nm" data-k="名札">${esc(m.title||m.name||m.id)}${sl?` <span class="hot">⚠</span>`:""}</td>
       <td class="big" data-k="状態"><span class="stbadge">${s?esc(LABEL[s.status]||s.status):"状態ファイルなし"}</span>${sl?` <span class="hot">止まり</span>`:""}</td>
-      <td class="big" data-k="言うこと">${esc(s&&(s.say||s.task)||"—")}</td>
-      <td class="big" data-k="待ち">${esc(s&&s.waiting_for||"—")}</td>
+      <td class="big say" data-k="言うこと">${esc(s&&(s.say||s.task)||"—")}</td>
+      <td class="big" data-k="待ち">${esc(waitName(s&&s.waiting_for))}</td>
       <td class="big" data-k="更新">${s&&s.updated?t(Date.parse(s.updated)):"—"}</td>
       <td class="capcell" data-k="容量">${cap(s)}</td></tr>`}).join("");
   const e=document.getElementById("at"); e.className="muted"; e.textContent=t(Date.now());

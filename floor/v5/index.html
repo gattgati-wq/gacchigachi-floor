@@ -79,10 +79,10 @@ const OLD_MS=24*3600e3;       /* 測った時刻がこれより古い＝灰色 *
 const LABEL={working:"作業中",wait_light:"許可待ち（軽）",wait_heavy:"許可待ち（重）",wait_member:"人待ち",idle:"待機",done:"完了"};
 const ORDER={wait_light:0,wait_heavy:0,wait_member:0,working:1,idle:2,done:3};
 
-/* 待ち：ローマ字のIDではなく日本語の呼び名で出す（すぎちゃん決定）。※「こー吉」の呼称は封印（2026-12-06）＝「予約システム」と出す。表に無いIDは、名簿の名前→無ければそのまま */
+/* 待ち：ローマ字のIDではなく日本語の呼び名で出す（すぎちゃん決定）。※「こー吉」「ちぃ」の呼称は封印（2026-12-06）＝「予約システム」「待受」など担当名（名簿の title）で出す。表に無いIDは、名簿の名前→無ければそのまま */
 const WAITNAME={kaicho:"社長",sugi:"社長",sugichan:"社長",mi:"みー",mii:"みー",koukichi:"予約システム",oyakata:"親方"};
 let MEM={};
-const waitName=v=>{ if(!v) return "—"; return String(v).split(/[,、\s]+/).filter(Boolean).map(x=>WAITNAME[x]||(MEM[x]&&(MEM[x].name||MEM[x].title))||x).join("・") };
+const waitName=v=>{ if(!v) return "—"; return String(v).split(/[,、\s]+/).filter(Boolean).map(x=>WAITNAME[x]||(x==="ちぃ"&&MEM.chii&&(MEM.chii.title||MEM.chii.name))||(MEM[x]&&(MEM[x].title||MEM[x].name))||x).join("・") };
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const t=ms=>new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}).format(ms);
 const left=ms=>{const m=Math.round(ms/60e3);return m<60?`${m}分`:m<1440?`${Math.floor(m/60)}時間${m%60}分`:`${Math.floor(m/1440)}日${Math.floor(m%1440/60)}時間`};

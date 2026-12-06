@@ -18,6 +18,15 @@
       "link": "https://claude.ai/code/session_016pCuCFEiJ5GqTzRYedt5xT"
     },
     {
+      "id": "yoyakucustom",
+      "name": "予約カスタム",
+      "role": "アプリ層",
+      "seat": "app",
+      "title": "予約カスタム",
+      "group": "予約システム",
+      "link": "https://claude.ai/code/session_016pCuCExmbjRNgWJNxWYtSu"
+    },
+    {
       "id": "oyakata",
       "name": "親方",
       "role": "実行（Mac側）",

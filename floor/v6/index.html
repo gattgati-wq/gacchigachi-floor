@@ -78,6 +78,10 @@ const API="https://api.github.com/repos/gattgati-wq/gacchigachi-floor/contents/f
 const HIDE_DONE_MS=3*86400e3;   /* 待機・完了で、これだけ更新なし＝名札から外れる（目安・要調整） */
 const HIDE_ACTIVE_MS=7*86400e3; /* 作業中・待ちで、これだけ更新なし＝外れる（止まりは目立たせたいので長め） */
 const LISTTTL=5*60e3;           /* 一覧の取り直し間隔（GitHub API の回数制限＝未認証で1時間60回に収める） */
+/* 名札に出さない子（すぎちゃん決定・2026-12-07）。ファイルは消さず、表示からだけ外す。IDで指定（名前が変わっても外れたまま）
+   oyakata＝親方（自分の容量が測れん）／mii＝みー（容量は「みーの命」で見る）／bucho＝御局様・mana＝まな（アーカイブ済み）。HP観覧（ganechikun）は現役なので出す
+   ※「待ち」の呼び名の引き当てには、外した子の名前も使う */
+const HIDDEN_IDS=["oyakata","mii","bucho","mana"];
 const STALL_MS=6*3600e3;      /* 作業中・待ちで、これだけ更新なし＝止まり */
 const OLD_MS=24*3600e3;       /* 測った時刻がこれより古い＝灰色 */
 const LABEL={working:"作業中",wait_light:"許可待ち（軽）",wait_heavy:"許可待ち（重）",wait_member:"人待ち",idle:"待機",done:"完了"};
@@ -184,7 +188,8 @@ async function load(base){
   return {all,a,u};
 }
 /* 名札に出すか：更新が古い子は自動で外す（日数は上の定数）。更新日時が読めない子も外す */
-function visible(s){
+function visible(s,id){
+  if(HIDDEN_IDS.includes(id)) return false;
   if(!s) return false;
   const age=Date.now()-Date.parse(s.updated);
   if(!isFinite(age)) return false;
@@ -197,7 +202,7 @@ async function refresh(){
   if(!d){ const e=document.getElementById("at"); e.textContent="読み込めんかった（前の表示のまま）"; e.className="err"; return }
   document.getElementById("acc").innerHTML=acc(d.a,d.u);
   MEM=Object.fromEntries(d.all.map(x=>[x.id,x]));
-  const rows=d.all.filter(x=>visible(x.s)).sort((x,y)=>(stalled(y.s)-stalled(x.s))||((ORDER[x.s.status]??4)-(ORDER[y.s.status]??4))||x.name.localeCompare(y.name,"ja"));
+  const rows=d.all.filter(x=>visible(x.s,x.id)).sort((x,y)=>(stalled(y.s)-stalled(x.s))||((ORDER[x.s.status]??4)-(ORDER[y.s.status]??4))||x.name.localeCompare(y.name,"ja"));
   document.getElementById("legend").innerHTML=legend();
   document.getElementById("rows").innerHTML=rows.map(({id,s,name})=>{
     const sl=stalled(s);
@@ -210,7 +215,7 @@ async function refresh(){
   const e=document.getElementById("at"); e.className="muted"; e.textContent=t(Date.now());
 }
 document.getElementById("rf").addEventListener("click",refresh);
-refresh(); /* 読み直しは、起動した時と更新ボタンの時だけ（毎分の自動はしない。すぎちゃん決定） */
+refresh(); /* 読み直しは、起動した時と更新ボタンの時だけ（毎分の自動はしない。すぎちゃん最終決定 2026-12-07） */
 </script>
 </body>
 </html>

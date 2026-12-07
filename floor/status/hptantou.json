@@ -1,11 +1,11 @@
 {
   "id": "hptantou",
-  "name": "HP担当",
+  "name": "HP作成",
   "status": "working",
   "task": "HP 現行の更新（①未完了を完成→②すぎちゃんでテスト→③公開後に製品化→④すまいりいい）",
   "say": "現在地：②の途中（hp.md 更新 PR #19 マージ済み）",
   "waiting_for": "",
-  "updated": "2026-12-05T22:15:00+09:00",
+  "updated": "2026-12-07T15:20:00+09:00",
   "usage": {
     "context_used_tokens": 115700,
     "context_max_tokens": 1000000,
@@ -13,5 +13,5 @@
     "cost_usd": 0.342012,
     "measured_at": "2026-11-21T12:50:00+09:00"
   },
-  "written_by": "まな代筆（みー依頼・本人はフロアのリポに書けないため）"
+  "written_by": "代筆（みー）"
 }

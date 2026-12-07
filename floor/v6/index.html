@@ -203,6 +203,8 @@ async function refresh(){
   document.getElementById("acc").innerHTML=acc(d.a,d.u);
   MEM=Object.fromEntries(d.all.map(x=>[x.id,x]));
   const rows=d.all.filter(x=>visible(x.s,x.id)).sort((x,y)=>(stalled(y.s)-stalled(x.s))||((ORDER[x.s.status]??4)-(ORDER[y.s.status]??4))||x.name.localeCompare(y.name,"ja"));
+  /* どの経路で名簿を作っても、描画の直前で必ず HIDDEN_IDS を弾く（念のための二重チェック） */
+  rows.splice(0,rows.length,...rows.filter(x=>!HIDDEN_IDS.includes(x.id)));
   document.getElementById("legend").innerHTML=legend();
   document.getElementById("rows").innerHTML=rows.map(({id,s,name})=>{
     const sl=stalled(s);

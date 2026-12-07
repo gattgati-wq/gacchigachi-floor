@@ -1,7 +1,7 @@
 import Cocoa
 import WebKit
 
-let home = URL(string: "https://gattgati-wq.github.io/gacchigachi-floor/floor/v5/")!
+let home = URL(string: "https://gattgati-wq.github.io/gacchigachi-floor/floor/v6/")!
 
 final class App: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     var window: NSWindow!

@@ -69,7 +69,7 @@ body.large .small-only{display:none}
 <div class="acc" id="acc"></div>
 <table><thead><tr><th>名札</th><th class="big">状態</th><th class="big">言うこと</th><th class="big">待ち</th><th class="big">更新</th><th class="capcell">容量</th></tr></thead><tbody id="rows"></tbody></table>
 <div class="legend big" id="legend"></div>
-<p class="muted big">開いた時と更新ボタンの時だけ、GitHub の main のファイルを読み直す。容量は各自の自己申告（無ければ「未計測」）。</p>
+<p class="muted big">開いた時と毎分、GitHub の main のファイルを読み直す。容量は各自の自己申告（無ければ「未計測」）。</p>
 </div>
 <script>
 /* 設定 */
@@ -215,7 +215,7 @@ async function refresh(){
   const e=document.getElementById("at"); e.className="muted"; e.textContent=t(Date.now());
 }
 document.getElementById("rf").addEventListener("click",refresh);
-refresh(); /* 読み直しは、起動した時と更新ボタンの時だけ（毎分の自動はしない。すぎちゃん決定） */
+refresh(); setInterval(refresh,60000); /* 読み直し：起動した時・毎分・更新ボタン（すぎちゃん決め直し 2026-12-07：リアルタイムで追いたい） */
 </script>
 </body>
 </html>

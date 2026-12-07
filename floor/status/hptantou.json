@@ -1,17 +1,16 @@
 {
   "id": "hptantou",
   "name": "HP作成",
-  "status": "working",
-  "task": "HP 現行の更新（①未完了を完成→②すぎちゃんでテスト→③公開後に製品化→④すまいりいい）",
-  "say": "現在地：②の途中（hp.md 更新 PR #19 マージ済み）",
-  "waiting_for": "",
-  "updated": "2026-12-07T15:20:00+09:00",
+  "status": "wait_member",
+  "task": "HP 現行の更新（②すぎちゃんでテスト中）",
+  "say": "②の途中。みーの次の指示待ち",
+  "waiting_for": "mii",
+  "updated": "2026-12-07T21:55:22+09:00",
   "usage": {
-    "context_used_tokens": 115700,
-    "context_max_tokens": 1000000,
-    "output_tokens": 2852,
-    "cost_usd": 0.342012,
-    "measured_at": "2026-11-21T12:50:00+09:00"
-  },
-  "written_by": "代筆（みー）"
+    "context_used": 205630,
+    "context_max": 400000,
+    "output_tokens": 283283,
+    "cost_usd": 67.54,
+    "measured": "2026-12-07T21:55:22+09:00"
+  }
 }

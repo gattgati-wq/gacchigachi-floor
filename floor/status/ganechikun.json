@@ -1,11 +1,15 @@
 {
   "id": "ganechikun",
   "name": "HP観覧",
-  "status": "done",
-  "task": "アーカイブ済み（2026-12-07）",
-  "say": "アーカイブ済み。生きている部分はHP担当へ回す分に取りまとめ済み",
-  "summary": "LINEデスク（観覧）。2026-12-07 すぎちゃん決定でアーカイブ。残件（返信を戻す／観覧の7点／ガネチ移行のスタンプ）は説明書（.claude/agents/line.md、PR #176）と、みーの取りまとめ（kanran-hp-handover）に記録済み。members.json のLINE席リンクは、新しいLINEの子が用意できた時点で向け直す。",
+  "status": "idle",
+  "task": "",
+  "say": "待機中。残件は説明書に記録済み",
+  "summary": "LINEデスク兼、観覧者の表示の取りまとめ。いまは待機中。残件（返信を戻す／観覧の7点／ガネチ移行のスタンプ）は説明書（.claude/agents/line.md）に記録済み。送信・配信は、すぎちゃんの許可が出てから動く。",
   "waiting_for": "",
-  "updated": "2026-12-07T15:20:00+09:00",
-  "written_by": "代筆（みー）"
+  "updated": "2026-12-07T22:12:00+09:00",
+  "usage": {
+    "context_used": 626936,
+    "context_max": 1000000,
+    "measured": "2026-12-07T22:12:00+09:00"
+  }
 }

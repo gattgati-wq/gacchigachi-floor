@@ -1,16 +1,16 @@
 {
   "id": "koukichi",
   "name": "ガネチ",
-  "status": "wait_heavy",
-  "task": "口3(#212)・場面5の母体側(#214)を出した。#213を確認",
-  "say": "マージ(#212・#214)の合図待ち",
+  "status": "done",
+  "task": "⑫店主通知の宛先確認：切替不要（to-mi.md）",
+  "say": "みー宛：⑫は切替不要(to-mi.md)",
   "waiting_for": "",
-  "updated": "2026-12-06T23:04:07+09:00",
+  "updated": "2026-12-07T13:48:43+09:00",
   "usage": {
     "context_used": 275110,
     "context_max": 1000000,
     "output_tokens": 29847,
     "cost_usd": 5.81061714,
-    "measured": "2026-12-06T23:04:07+09:00"
+    "measured": "2026-12-07T13:48:43+09:00"
   }
 }

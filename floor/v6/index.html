@@ -79,9 +79,9 @@ const HIDE_DONE_MS=3*86400e3;   /* 待機・完了で、これだけ更新なし
 const HIDE_ACTIVE_MS=7*86400e3; /* 作業中・待ちで、これだけ更新なし＝外れる（止まりは目立たせたいので長め） */
 const LISTTTL=5*60e3;           /* 一覧の取り直し間隔（GitHub API の回数制限＝未認証で1時間60回に収める） */
 /* 名札に出さない子（すぎちゃん決定・2026-12-07）。ファイルは消さず、表示からだけ外す。IDで指定（名前が変わっても外れたまま）
-   oyakata＝親方（自分の容量が測れん）／mii＝みー（容量は「みーの命」で見る）／bucho＝御局様・ganechikun＝HP観覧（アーカイブ済み）
+   oyakata＝親方（自分の容量が測れん）／mii＝みー（容量は「みーの命」で見る）／bucho＝御局様・ganechikun＝HP観覧・mana＝まな（アーカイブ済み）
    ※「待ち」の呼び名の引き当てには、外した子の名前も使う */
-const HIDDEN_IDS=["oyakata","mii","bucho","ganechikun"];
+const HIDDEN_IDS=["oyakata","mii","bucho","ganechikun","mana"];
 const STALL_MS=6*3600e3;      /* 作業中・待ちで、これだけ更新なし＝止まり */
 const OLD_MS=24*3600e3;       /* 測った時刻がこれより古い＝灰色 */
 const LABEL={working:"作業中",wait_light:"許可待ち（軽）",wait_heavy:"許可待ち（重）",wait_member:"人待ち",idle:"待機",done:"完了"};

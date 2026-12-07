@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>フロア v6（自動名簿）</title>
+<title>フロア v6（実務）</title>
 <style>
 :root{--bg:#1b1217;--panel:#26181f;--line:#3a2630;--tx:#f3e9ee;--mu:#a8939d;--pink:#ff6fa5;--w-hand:#fff;--w-auto:rgba(255,255,255,.42);--track:#3a2630;--ok:#5fd08b;--warm:#ffb347;--hot:#ff5c6c}
 *{box-sizing:border-box}
@@ -26,7 +26,7 @@ button{font:inherit;font-size:12px;color:var(--tx);background:var(--panel);borde
 .acc.hot .bar .tot,.acc .hot-b .tot{background:var(--hot)}.acc .warm-b .tot{background:var(--warm)}.acc .ok-b .tot{background:var(--pink)}
 table{border-collapse:collapse;width:100%}
 th,td{padding:3px 6px;text-align:left;vertical-align:middle}
-th{white-space:nowrap;font-size:11px;color:var(--mu);font-weight:400;border-bottom:1px solid var(--line)}
+th{font-size:11px;color:var(--mu);font-weight:400;border-bottom:1px solid var(--line)}
 td{border-bottom:1px solid var(--line)}
 tr.stall td{background:rgba(255,92,108,.16)}
 .nm{font-weight:700;white-space:nowrap}
@@ -69,8 +69,7 @@ body.large .small-only{display:none}
 <div class="acc" id="acc"></div>
 <table><thead><tr><th>名札</th><th class="big">状態</th><th class="big">言うこと</th><th class="big">待ち</th><th class="big">更新</th><th class="capcell">容量</th></tr></thead><tbody id="rows"></tbody></table>
 <div class="legend big" id="legend"></div>
-<p class="muted big" id="gone"></p>
-<p class="muted big">開いた時と毎分、GitHub の main のファイルを読み直す。容量は各自の自己申告（無ければ「未計測」）。</p>
+<p class="muted big">開いた時と更新ボタンの時だけ、GitHub の main のファイルを読み直す。容量は各自の自己申告（無ければ「未計測」）。</p>
 </div>
 <script>
 /* 設定 */
@@ -199,9 +198,7 @@ async function refresh(){
   document.getElementById("acc").innerHTML=acc(d.a,d.u);
   MEM=Object.fromEntries(d.all.map(x=>[x.id,x]));
   const rows=d.all.filter(x=>visible(x.s)).sort((x,y)=>(stalled(y.s)-stalled(x.s))||((ORDER[x.s.status]??4)-(ORDER[y.s.status]??4))||x.name.localeCompare(y.name,"ja"));
-  const gone=d.all.filter(x=>!visible(x.s));
   document.getElementById("legend").innerHTML=legend();
-  document.getElementById("gone").innerHTML=gone.length?`外れた子（${gone.length}人。しばらく書いてない）：${gone.map(x=>esc(x.name)).join("・")}`:"";
   document.getElementById("rows").innerHTML=rows.map(({id,s,name})=>{
     const sl=stalled(s);
     return `<tr class="${sl?"stall":""}"><td class="nm" data-k="名札">${esc(name)}${sl?` <span class="hot">⚠</span>`:""}</td>
@@ -213,7 +210,7 @@ async function refresh(){
   const e=document.getElementById("at"); e.className="muted"; e.textContent=t(Date.now());
 }
 document.getElementById("rf").addEventListener("click",refresh);
-refresh(); setInterval(refresh,60000);
+refresh(); /* 読み直しは、起動した時と更新ボタンの時だけ（毎分の自動はしない。すぎちゃん決定） */
 </script>
 </body>
 </html>

@@ -1,16 +1,16 @@
 {
   "id": "koukichi",
   "name": "ガネチ",
-  "status": "wait_member",
-  "task": "#225マージ済み・PC表示の確認待ち",
-  "say": "みー宛：#225入った・PC確認とD1確認を(to-mi.md)",
-  "waiting_for": "mii",
-  "updated": "2026-12-07T16:38:09+09:00",
+  "status": "done",
+  "task": "管理画面PC不具合：完了",
+  "say": "みー宛：記録帳の穴1点(to-mi.md)",
+  "waiting_for": "",
+  "updated": "2026-12-07T16:45:26+09:00",
   "usage": {
     "context_used": 275110,
     "context_max": 1000000,
     "output_tokens": 29847,
     "cost_usd": 5.81061714,
-    "measured": "2026-12-07T16:38:09+09:00"
+    "measured": "2026-12-07T16:45:26+09:00"
   }
 }

@@ -1,11 +1,11 @@
 {
   "five_hour": {
-    "percent": 69
+    "percent": 7
   },
   "seven_day": {
     "percent": 61,
     "resets_at": 1796828400
   },
-  "measured": "2026-12-07T20:49:00+09:00",
-  "source": "すぎちゃんが送った利用状況画面の写真から、みーが書いた"
+  "measured": "2026-12-07T21:48:40+09:00",
+  "source": "親方のMacのClaude Codeが自動で書いた"
 }

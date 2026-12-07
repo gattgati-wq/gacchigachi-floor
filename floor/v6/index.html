@@ -55,19 +55,13 @@ body.large .small-only{display:none}
 .legend .it{display:flex;gap:6px;align-items:center;margin:2px 0}
 .sw{display:inline-block;width:14px;height:10px;border-radius:3px;flex:none}
 .sw.tot{background:var(--pink)}.sw.hand{background:var(--w-hand)}.sw.auto{background:var(--w-auto)}.sw.free{background:var(--track)}
-@media (max-width:640px){
-  body.large thead{display:none} body.large table,body.large tbody,body.large tr,body.large td{display:block}
-  body.large .cap{min-width:0}
-  body.large tr{border-bottom:1px solid var(--line);padding:4px 0} body.large td{border:0;padding:1px 4px}
-  body.large td[data-k]:before{content:attr(data-k) "：";color:var(--mu);font-size:12px}
-}
 </style>
 </head>
 <body class="small">
 <div class="wrap">
-<div class="top"><h1>フロア</h1><span id="at" class="muted"></span><span class="sp"></span><button id="rf" type="button">更新</button><button id="md" type="button">大</button></div>
+<div class="top"><h1>フロア</h1><span id="at" class="muted"></span><span class="sp"></span><button id="rf" type="button">更新</button></div>
 <div class="acc" id="acc"></div>
-<table><thead><tr><th>名札</th><th class="big">状態</th><th class="big">言うこと</th><th class="big">待ち</th><th class="big">更新</th><th class="capcell">容量</th></tr></thead><tbody id="rows"></tbody></table>
+<table><thead><tr><th>名札</th><th class="big">状態</th><th class="big">仕事</th><th class="big">ひとこと</th><th class="big">待ち</th><th class="big">更新</th><th class="capcell">容量</th></tr></thead><tbody id="rows"></tbody></table>
 <div class="legend big" id="legend"></div>
 <p class="muted big">開いた時と更新ボタンの時だけ、GitHub の main のファイルを読み直す。容量は各自の自己申告（無ければ「未計測」）。</p>
 </div>
@@ -153,14 +147,10 @@ function legend(){
   <div class="muted">どのカテゴリがどちらの白かは、仮の振り分け（未決）。内訳は取れる子から順に出す。</div>`;
 }
 
-/* 表示の切替：小さい（基準＝実寸10×8cm≒447×357px・絞る）／大きい（詳しく）。ボタンだけで切り替える（幅の自動切替はしない） */
-function mode(m,save){
-  document.body.className=m;
-  document.getElementById("md").textContent=m==="small"?"大":"小";
-  if(save){try{localStorage.setItem("floorMode",m)}catch(e){}}
-}
-document.getElementById("md").addEventListener("click",()=>mode(document.body.className==="small"?"large":"small",true));
-try{const v=localStorage.getItem("floorMode"); if(v==="large"||v==="small") mode(v)}catch(e){}
+/* 表示の切替：窓の幅で自動。ボタンは無い。幅が LARGE_W 以上（最大化など）→ 詳細、未満（実寸10×8cm≒447×357px）→ 絞る */
+const LARGE_W=700;
+function fit(){document.body.className=window.innerWidth>=LARGE_W?"large":"small"}
+window.addEventListener("resize",fit);fit();
 
 /* 名簿の作り方：floor/status/ の *.json の一覧（先頭が _ のもの・usage.json は除く）。
    一覧は GitHub の API から。取れない時は、前回の一覧（この端末に記憶）→ members.json の順で代わりにする */
@@ -210,7 +200,8 @@ async function refresh(){
     const sl=stalled(s);
     return `<tr class="${sl?"stall":""}"><td class="nm" data-k="名札">${esc(name)}${sl?` <span class="hot">⚠</span>`:""}</td>
       <td class="big" data-k="状態"><span class="stbadge">${esc(LABEL[s.status]||s.status)}</span>${sl?` <span class="hot">止まり</span>`:""}</td>
-      <td class="big say" data-k="言うこと">${esc(s.say||s.task||"—")}</td>
+      <td class="big say" data-k="仕事">${esc(s.task||"—")}</td>
+      <td class="big say" data-k="ひとこと">${esc(s.say||"—")}</td>
       <td class="big" data-k="待ち">${esc(waitName(s.waiting_for))}</td>
       <td class="big" data-k="更新">${s.updated?t(Date.parse(s.updated)):"—"}</td>
       <td class="capcell" data-k="容量">${cap(s)}</td></tr>`}).join("");

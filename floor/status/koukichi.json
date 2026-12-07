@@ -1,16 +1,14 @@
 {
   "id": "koukichi",
-  "name": "ガネチ",
-  "status": "done",
-  "task": "管理画面PC不具合：完了",
-  "say": "みー宛：記録帳の穴1点(to-mi.md)",
+  "name": "予約システム",
+  "status": "idle",
+  "task": "",
+  "say": "待機中。次の指示を待つ",
   "waiting_for": "",
-  "updated": "2026-12-07T16:45:26+09:00",
+  "updated": "2026-12-07T21:54:57+09:00",
   "usage": {
-    "context_used": 275110,
+    "context_used": 488992,
     "context_max": 1000000,
-    "output_tokens": 29847,
-    "cost_usd": 5.81061714,
-    "measured": "2026-12-07T16:45:26+09:00"
+    "measured": "2026-12-07T21:54:57+09:00"
   }
 }

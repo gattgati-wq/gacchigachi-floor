@@ -2,15 +2,15 @@
   "id": "hptantou",
   "name": "HP作成",
   "status": "wait_member",
-  "task": "段落内改行：書く画面の実装（PR #22）",
-  "say": "書く画面まで完了。みーの確認待ち",
+  "task": "リンク（採用①）：設計メモ（PR #23）",
+  "say": "設計だけ出した。みーの確認待ち",
   "waiting_for": "mii",
-  "updated": "2026-12-08T17:50:35+09:00",
+  "updated": "2026-12-08T18:05:00+09:00",
   "usage": {
-    "context_used": 298791,
+    "context_used": 360732,
     "context_max": 400000,
-    "output_tokens": 325869,
-    "cost_usd": 72.2,
-    "measured": "2026-12-08T17:50:35+09:00"
+    "output_tokens": 362264,
+    "cost_usd": 74.16,
+    "measured": "2026-12-08T18:05:00+09:00"
   }
 }

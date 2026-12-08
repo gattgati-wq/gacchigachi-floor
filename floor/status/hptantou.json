@@ -2,15 +2,15 @@
   "id": "hptantou",
   "name": "HP作成",
   "status": "wait_member",
-  "task": "リンク①c：ボタンの書く画面（PR #27）",
-  "say": "①cまで完了。みーの確認待ち",
+  "task": "リンク①d：絵のリンクの書く画面（PR #28）",
+  "say": "①dまで完了。みーの確認待ち",
   "waiting_for": "mii",
-  "updated": "2026-12-08T20:10:00+09:00",
+  "updated": "2026-12-08T20:30:00+09:00",
   "usage": {
-    "context_used": 261736,
+    "context_used": 287664,
     "context_max": 400000,
-    "output_tokens": 436759,
-    "cost_usd": 77.88,
-    "measured": "2026-12-08T20:10:00+09:00"
+    "output_tokens": 446285,
+    "cost_usd": 78.72,
+    "measured": "2026-12-08T20:30:00+09:00"
   }
 }

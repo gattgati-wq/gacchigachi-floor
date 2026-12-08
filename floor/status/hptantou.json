@@ -2,15 +2,15 @@
   "id": "hptantou",
   "name": "HP作成",
   "status": "wait_member",
-  "task": "⑤複数ページ＋メニュー：設計メモ（PR #41）",
-  "say": "#40マージ済み。メニューの設計メモ出した。店主OK待ち",
+  "task": "メニュー5a：保存API＋整える画面（PR #42）",
+  "say": "5aできた。#42のマージ待ち",
   "waiting_for": "mii",
-  "updated": "2026-12-09T01:30:00+09:00",
+  "updated": "2026-12-09T02:00:00+09:00",
   "usage": {
     "context_used": 363997,
     "context_max": 400000,
     "output_tokens": 571178,
     "cost_usd": 87.3,
-    "measured": "2026-12-09T01:30:00+09:00"
+    "measured": "2026-12-09T02:00:00+09:00"
   }
 }

@@ -2,15 +2,15 @@
   "id": "hptantou",
   "name": "HP作成",
   "status": "wait_member",
-  "task": "⑥独自ドメイン：設計メモ（PR #45）",
-  "say": "#44マージ済み。ドメインの設計メモ出した。店主OK待ち",
+  "task": "⑥ドメイン6a：住所の状態の画面（PR #46）",
+  "say": "6aできた。#46のマージ待ち",
   "waiting_for": "mii",
-  "updated": "2026-12-09T04:00:00+09:00",
+  "updated": "2026-12-09T04:30:00+09:00",
   "usage": {
     "context_used": 363997,
     "context_max": 400000,
     "output_tokens": 571178,
     "cost_usd": 87.3,
-    "measured": "2026-12-09T04:00:00+09:00"
+    "measured": "2026-12-09T04:30:00+09:00"
   }
 }

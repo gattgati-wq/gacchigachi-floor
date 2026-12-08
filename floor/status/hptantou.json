@@ -2,15 +2,15 @@
   "id": "hptantou",
   "name": "HP作成",
   "status": "wait_member",
-  "task": "段落内改行：エンジン側の実装（PR #21）",
-  "say": "エンジン側は完了。みーの確認待ち",
+  "task": "段落内改行：書く画面の実装（PR #22）",
+  "say": "書く画面まで完了。みーの確認待ち",
   "waiting_for": "mii",
-  "updated": "2026-12-08T17:39:48+09:00",
+  "updated": "2026-12-08T17:50:35+09:00",
   "usage": {
-    "context_used": 269034,
+    "context_used": 298791,
     "context_max": 400000,
-    "output_tokens": 309257,
-    "cost_usd": 71.2,
-    "measured": "2026-12-08T17:39:48+09:00"
+    "output_tokens": 325869,
+    "cost_usd": 72.2,
+    "measured": "2026-12-08T17:50:35+09:00"
   }
 }

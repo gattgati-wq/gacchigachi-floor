@@ -1,17 +1,15 @@
 {
   "id": "sekkeikakari",
   "name": "フロア",
-  "status": "done",
-  "task": "フロア v6（自動名簿）の本番切替まで完了",
-  "say": "v6が本番。名簿は状態ファイルから自動",
+  "status": "working",
+  "task": "容量の出し分け（2時間・昨日）を実装、PR待ち",
+  "say": "使用量は get_session の context_usage から測る。分母は実効の窓（980000）",
   "waiting_for": "",
-  "updated": "2026-12-07T21:55:00+09:00",
+  "updated": "2026-12-08T23:10:48+09:00",
   "summary": "フロアv6（自動名簿・小大切替・積み上げ容量バー）を作り、みー経由のGOで入口をv6に切替済み。段3の暴走テストは鍵の置き場の作成待ち。",
   "usage": {
-    "context_used": 328893,
-    "context_max": 400000,
-    "output_tokens": 85375,
-    "cost_usd": 9.51,
-    "measured": "2026-12-07T21:55:00+09:00"
+    "context_used": 146000,
+    "context_max": 980000,
+    "measured": "2026-12-08T23:10:48+09:00"
   }
 }

@@ -2,10 +2,10 @@
   "id": "hptantou",
   "name": "HP作成",
   "status": "wait_member",
-  "task": "区切り線③a-2：足す・直す画面（PR #36）",
-  "say": "③a-2できた。#36のマージ待ち",
+  "task": "区切り線③a：全部マージ済み（#35・#36）",
+  "say": "次の順番の返事待ち（③b図形か④SEO）",
   "waiting_for": "mii",
-  "updated": "2026-12-08T23:20:00+09:00",
+  "updated": "2026-12-08T23:30:00+09:00",
   "usage": {
     "context_used": 260047,
     "context_max": 400000,

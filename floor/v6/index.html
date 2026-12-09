@@ -14,7 +14,7 @@ h1{font-size:15px;margin:0}
 button{font:inherit;font-size:12px;color:var(--tx);background:var(--panel);border:1px solid var(--pink);border-radius:6px;padding:2px 10px;cursor:pointer}
 .muted{color:var(--mu);font-size:12px}
 .err{color:var(--hot)}
-.ok{color:var(--ok)}.warm{color:var(--warm)}.hot{color:var(--hot)}.old{color:#7d6b74}.ag{font-size:11px}
+.ok{color:var(--ok)}.warm{color:var(--warm)}.hot{color:var(--hot)}.old{color:#7d6b74}.ag{font-size:11px}.tg{font-size:11px;font-weight:400;white-space:nowrap}
 .bar{position:relative;display:flex;height:10px;border-radius:5px;background:var(--track);overflow:hidden}
 .bar i{display:block;height:100%}
 .bar .tot{background:var(--pink)}.bar .hand{background:var(--w-hand)}.bar .auto{background:var(--w-auto)}
@@ -205,8 +205,14 @@ async function refresh(){
   document.getElementById("legend").innerHTML=legend();
   document.getElementById("rows").innerHTML=rows.map(({id,s,name})=>{
     const sl=stalled(s);
-    return `<tr class="${sl?"stall":""}"><td class="nm" data-k="名札">${esc(name)}${sl?` <span class="hot">⚠</span>`:""}</td>
-      <td class="big" data-k="状態"><span class="stbadge">${esc(LABEL[s.status]||s.status)}</span>${sl?` <span class="hot">止まり</span>`:""}</td>
+    /* 最終の状態（すぎちゃん決定 2026-12-09）：0:00（日本時間）より前に更新が止まった子は、ファイルの状態＝その子の最終。
+       止まりの印で状態を隠さず、「空き（終わって空いている）」か「途中で止まり」かを一目で分けて出す。状態ファイルの書き方は変えない */
+    const upd=Date.parse(s.updated), prev=!isNaN(upd)&&upd<dayStartJST();
+    const open=/^(done|idle)$/.test(s.status)&&prev;   /* 最終が 完了／待機 ＝ 空いている */
+    const fin=prev&&(open||sl)?"最終：":"";
+    const tag=open?`<span class="ok free">空き</span>`:sl?`<span class="hot">⚠止まり：${esc(LABEL[s.status]||s.status)}</span>`:"";
+    return `<tr class="${sl?"stall":open?"openrow":""}"><td class="nm" data-k="名札">${esc(name)}${tag?` <span class="tg">${tag}</span>`:""}</td>
+      <td class="big" data-k="状態"><span class="stbadge">${fin}${esc(LABEL[s.status]||s.status)}</span>${open?` <span class="ok">空き</span>`:sl?` <span class="hot">途中で止まり</span>`:""}</td>
       <td class="big say" data-k="仕事">${esc(s.task||"—")}</td>
       <td class="big say" data-k="ひとこと">${esc(s.say||"—")}</td>
       <td class="big" data-k="待ち">${esc(waitName(s.waiting_for))}</td>

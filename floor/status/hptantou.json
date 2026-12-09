@@ -1,16 +1,16 @@
 {
   "id": "hptantou",
   "name": "HP作成",
-  "status": "wait_member",
+  "status": "⑦① 受け口(#57)ドラフト。場所ごと文字サイズ(#56)ドラフト。どちらもマージ待ち",
   "task": "文字サイズ(#49-#54)すべてマージ済み。次の指示待ち。⑦は監査の再確認待ち",
   "say": "#15マージ済み。監査の再確認とCloudflareのプラン確認がそろったら実装",
   "waiting_for": "mii",
-  "updated": "2026-12-09T07:00:00+09:00",
+  "updated": "2026-12-09T08:33:13Z",
   "usage": {
     "context_used": 363997,
     "context_max": 400000,
     "output_tokens": 571178,
     "cost_usd": 87.3,
-    "measured": "2026-12-09T01:12:11Z"
+    "measured": "2026-12-09T08:33:13Z"
   }
 }

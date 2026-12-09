@@ -137,7 +137,7 @@ function win(name,w,measured){
   const word={allowed:"使える",allowed_warning:"残り少ない",rejected:"上限"}[st]||st||"状態不明";
   const r=reset?(reset>Date.now()?`リセットまで ${left(reset-Date.now())}`:"リセット時刻を過ぎた"):"リセット時刻 不明";
   const bar=pct!=null?`<div class="bar ${c}-b${old?" stale":""}"><i class="tot" style="width:${Math.min(100,pct)}%"></i></div>`:"";
-  return `<div class="${c}"><div class="h"><b>${name}</b><span>${pct!=null?pct+"% ":""}${esc(word)}${old?"（古い）":""}</span></div>${bar}<div class="muted big">${r}${m?` ／ 測定 ${t(m)}`:""}${old?"（古い）":""}</div></div>`;
+  return `<div class="${c}"><div class="h"><b>${name}</b><span>${pct!=null?pct+"% 使用"+(st==="allowed"?"":" ／ "+esc(word)):esc(word)}${old?"（古い）":""}</span></div>${bar}<div class="muted big">${r}${m?` ／ 測定 ${t(m)}`:""}${old?"（古い）":""}</div></div>`;
 }
 function acc(a,u){
   if(a) return win("5時間枠",a.five_hour,a.measured)+win("週間枠",a.seven_day,a.measured);

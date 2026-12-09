@@ -149,5 +149,5 @@ description: フロア（AI社員の状態を見せる画面）の担当（コ�
 
 ## 自分の使用量の測り方（2026-12-08）
 - 状態ファイルを書く時、`mcp__claude-code-remote__get_session`（session_id 省略）の `external_metadata.context_usage.used_tokens` を `context_used` に、`measured` に今の時刻（+09:00）を書く。測れない時は usage を書かない（＝未計測）。昨夜の値を残さない。
-- 分母 `context_max`：同じ結果に `max_tokens`（400000）と `autocompact_state.effective_window`（980000）の2つがある。店主の実画面の13%に合うのは後者（約14%）なので、**980000** を採用（2026-12-08・みー指示「実際の上限」の解釈。違えば直す）。
+- 分母 `context_max`：同じ結果に `max_tokens`（400000）と `autocompact_state.effective_window`（980000）の2つがある。店主の実画面の13%に合うのは後者（約14%）なので、**980000** を採用（2026-12-08）→ **2026-12-09 に撤回**：effective_window は 980000→380000 に変わった（source が experiment）＝安定しない。以後は `max_tokens`（400000・ずっと同じ）を分母にする。店主の画面の％と合わない場合は店主の画面の分母を聞く。
 - 画面の出し分けは floor/v6/README.md。

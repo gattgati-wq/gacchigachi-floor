@@ -1,14 +1,14 @@
 {
   "id": "koukichi",
   "name": "予約システム",
-  "status": "idle",
-  "task": "",
-  "say": "待機中。動くたびに書き直す",
-  "waiting_for": "",
-  "updated": "2026-12-07T22:05:01+09:00",
+  "status": "wait_member",
+  "task": "inbox指示1：読んだ・見張りは未開始（判断待ち）",
+  "say": "まい宛：見張りを張ってよいか(inbox)",
+  "waiting_for": "mai",
+  "updated": "2026-12-10T13:42:10+09:00",
   "usage": {
-    "context_used": 493064,
+    "context_used": 496006,
     "context_max": 1000000,
-    "measured": "2026-12-07T22:05:01+09:00"
+    "measured": "2026-12-10T13:42:10+09:00"
   }
 }

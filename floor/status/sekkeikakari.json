@@ -1,17 +1,15 @@
 {
   "id": "sekkeikakari",
   "name": "フロア",
-  "status": "done",
-  "task": "フロア v6（自動名簿）の本番切替まで完了",
-  "say": "v6が本番。名簿は状態ファイルから自動",
-  "waiting_for": "",
-  "updated": "2026-12-07T21:55:00+09:00",
+  "status": "wait_member",
+  "task": "止まりの出し方の変更（最終の状態を出す）を実装、PR待ち",
+  "say": "マージはみーがGOを取ってから。分母は max_tokens(400000)に戻した",
+  "waiting_for": "mii",
+  "updated": "2026-12-09T13:47:49+09:00",
   "summary": "フロアv6（自動名簿・小大切替・積み上げ容量バー）を作り、みー経由のGOで入口をv6に切替済み。段3の暴走テストは鍵の置き場の作成待ち。",
   "usage": {
-    "context_used": 328893,
+    "context_used": 182283,
     "context_max": 400000,
-    "output_tokens": 85375,
-    "cost_usd": 9.51,
-    "measured": "2026-12-07T21:55:00+09:00"
+    "measured": "2026-12-09T13:47:49+09:00"
   }
 }

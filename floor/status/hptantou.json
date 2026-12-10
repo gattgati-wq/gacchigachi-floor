@@ -1,16 +1,16 @@
 {
   "id": "hptantou",
   "name": "HP作成",
-  "status": "wait_member",
-  "task": "HP 現行の更新（②すぎちゃんでテスト中）",
-  "say": "②の途中。みーの次の指示待ち",
+  "status": "指示6：本採用のPR #59（ドラフト）を作った。マージ待ち",
+  "task": "指示6：ためし版のスイッチを外し、スマホは標準で文字ごとの大きさ。残った古い設定は起動時に消す。#59。#57・#58もマージ待ち",
+  "say": "マージは、みーがすぎちゃんのGOを取ってから",
   "waiting_for": "mii",
-  "updated": "2026-12-07T22:05:47+09:00",
+  "updated": "2026-12-09T13:27:30Z",
   "usage": {
-    "context_used": 213824,
+    "context_used": 363997,
     "context_max": 400000,
-    "output_tokens": 285591,
-    "cost_usd": 68.4,
-    "measured": "2026-12-07T22:05:47+09:00"
+    "output_tokens": 571178,
+    "cost_usd": 87.3,
+    "measured": "2026-12-09T13:27:30Z"
   }
 }

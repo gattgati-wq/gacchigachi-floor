@@ -14,7 +14,7 @@ h1{font-size:15px;margin:0}
 button{font:inherit;font-size:12px;color:var(--tx);background:var(--panel);border:1px solid var(--pink);border-radius:6px;padding:2px 10px;cursor:pointer}
 .muted{color:var(--mu);font-size:12px}
 .err{color:var(--hot)}
-.ok{color:var(--ok)}.warm{color:var(--warm)}.hot{color:var(--hot)}.old{color:#7d6b74}
+.ok{color:var(--ok)}.warm{color:var(--warm)}.hot{color:var(--hot)}.old{color:#7d6b74}.ag{font-size:11px}.tg{font-size:11px;font-weight:400;white-space:nowrap}
 .bar{position:relative;display:flex;height:10px;border-radius:5px;background:var(--track);overflow:hidden}
 .bar i{display:block;height:100%}
 .bar .tot{background:var(--pink)}.bar .hand{background:var(--w-hand)}.bar .auto{background:var(--w-auto)}
@@ -77,7 +77,10 @@ const LISTTTL=5*60e3;           /* 一覧の取り直し間隔（GitHub API の�
    ※「待ち」の呼び名の引き当てには、外した子の名前も使う */
 const HIDDEN_IDS=["oyakata","mii","bucho","mana"];
 const STALL_MS=6*3600e3;      /* 作業中・待ちで、これだけ更新なし＝止まり */
-const OLD_MS=24*3600e3;       /* 測った時刻がこれより古い＝灰色 */
+const OLD_MS=24*3600e3;       /* 全体枠（5時間・週間）：測った時刻がこれより古い＝灰色 */
+const CAP_STALE_MS=2*3600e3;  /* 各自の容量：2時間より古い＝灰色＋「◯時間前」 */
+const dayStartJST=()=>{const J=9*3600e3;return Math.floor((Date.now()+J)/864e5)*864e5-J}; /* 今日の0:00（日本時間） */
+const ago=ms=>{const m=Math.round((Date.now()-ms)/6e4);return m<60?`${m}分前`:`${Math.round(m/60)}時間前`};
 const LABEL={working:"作業中",wait_light:"許可待ち（軽）",wait_heavy:"許可待ち（重）",wait_member:"人待ち",idle:"待機",done:"完了"};
 const ORDER={wait_light:0,wait_heavy:0,wait_member:0,working:1,idle:2,done:3};
 
@@ -107,13 +110,17 @@ const catOf=k=>CATS[k]||[k+"（分類未決）","auto"];
 function cap(s){
   const u=s&&s.usage;
   if(!u||typeof u.context_used!=="number"||typeof u.context_max!=="number"||u.context_max<=0) return `<span class="old">未計測</span>`;
+  const m=u.measured?Date.parse(u.measured):NaN;
+  /* 出し分け（すぎちゃん→みー決定 2026-12-08）：時刻なし・前日（今日の0:00より前）の測定＝数字を出さず「未計測（昨日）」／2時間より古い＝灰色＋「◯時間前」／2時間以内＝普通 */
+  if(isNaN(m)) return `<span class="old">未計測</span>`;
+  if(m<dayStartJST()) return `<span class="old">未計測（昨日）</span><div class="muted big">${t(m)}の測定</div>`;
   const p=Math.min(100,Math.round(u.context_used/u.context_max*100));
-  const old=!u.measured||Date.now()-Date.parse(u.measured)>OLD_MS;
+  const old=Date.now()-m>CAP_STALE_MS;
   const c=old?"old":p>=80?"hot":p>=60?"warm":"";
   const b=u.breakdown&&typeof u.breakdown==="object"?Object.entries(u.breakdown).filter(([,v])=>typeof v==="number"&&v>0):[];
   const segs=b.length?b.map(([k,v])=>`<i class="${catOf(k)[1]}" style="width:${Math.min(100,v/u.context_max*100)}%" title="${esc(catOf(k)[0])}"></i>`).join(""):`<i class="tot" style="width:${p}%"></i>`;
   const bd=b.length?`<div class="bd big">${b.map(([k,v])=>`${esc(catOf(k)[0])} ${Math.round(v/u.context_max*100)}%`).join(" ／ ")}</div>`:"";
-  return `<div class="cap"><div class="bar${old?" stale":""}">${segs}</div><span class="pc ${c}">${p}%</span></div>${bd}<div class="muted big">${u.measured?t(Date.parse(u.measured)):"時刻なし"}${old?"（古い）":""}</div>`;
+  return `<div class="cap"><div class="bar${old?" stale":""}">${segs}</div><span class="pc ${c}">${p}%${old?` <span class="ag">${ago(m)}</span>`:""}</span></div>${bd}<div class="muted big">${t(m)}${old?`（${ago(m)}）`:""}</div>`;
 }
 
 /* Claude全体の枠（5時間・週間）：総合は Claude の利用状況画面の％をそのまま使う（計算し直さない）。
@@ -130,7 +137,7 @@ function win(name,w,measured){
   const word={allowed:"使える",allowed_warning:"残り少ない",rejected:"上限"}[st]||st||"状態不明";
   const r=reset?(reset>Date.now()?`リセットまで ${left(reset-Date.now())}`:"リセット時刻を過ぎた"):"リセット時刻 不明";
   const bar=pct!=null?`<div class="bar ${c}-b${old?" stale":""}"><i class="tot" style="width:${Math.min(100,pct)}%"></i></div>`:"";
-  return `<div class="${c}"><div class="h"><b>${name}</b><span>${pct!=null?pct+"% ":""}${esc(word)}${old?"（古い）":""}</span></div>${bar}<div class="muted big">${r}${m?` ／ 測定 ${t(m)}`:""}${old?"（古い）":""}</div></div>`;
+  return `<div class="${c}"><div class="h"><b>${name}</b><span>${pct!=null?pct+"% 使用"+(st==="allowed"?"":" ／ "+esc(word)):esc(word)}${old?"（古い）":""}</span></div>${bar}<div class="muted big">${r}${m?` ／ 測定 ${t(m)}`:""}${old?"（古い）":""}</div></div>`;
 }
 function acc(a,u){
   if(a) return win("5時間枠",a.five_hour,a.measured)+win("週間枠",a.seven_day,a.measured);
@@ -198,8 +205,14 @@ async function refresh(){
   document.getElementById("legend").innerHTML=legend();
   document.getElementById("rows").innerHTML=rows.map(({id,s,name})=>{
     const sl=stalled(s);
-    return `<tr class="${sl?"stall":""}"><td class="nm" data-k="名札">${esc(name)}${sl?` <span class="hot">⚠</span>`:""}</td>
-      <td class="big" data-k="状態"><span class="stbadge">${esc(LABEL[s.status]||s.status)}</span>${sl?` <span class="hot">止まり</span>`:""}</td>
+    /* 最終の状態（すぎちゃん決定 2026-12-09）：0:00（日本時間）より前に更新が止まった子は、ファイルの状態＝その子の最終。
+       止まりの印で状態を隠さず、「空き（終わって空いている）」か「途中で止まり」かを一目で分けて出す。状態ファイルの書き方は変えない */
+    const upd=Date.parse(s.updated), prev=!isNaN(upd)&&upd<dayStartJST();
+    const open=/^(done|idle)$/.test(s.status)&&prev;   /* 最終が 完了／待機 ＝ 空いている */
+    const fin=prev&&(open||sl)?"最終：":"";
+    const tag=open?`<span class="ok free">空き</span>`:sl?`<span class="hot">⚠止まり：${esc(LABEL[s.status]||s.status)}</span>`:"";
+    return `<tr class="${sl?"stall":open?"openrow":""}"><td class="nm" data-k="名札">${esc(name)}${tag?` <span class="tg">${tag}</span>`:""}</td>
+      <td class="big" data-k="状態"><span class="stbadge">${fin}${esc(LABEL[s.status]||s.status)}</span>${open?` <span class="ok">空き</span>`:sl?` <span class="hot">途中で止まり</span>`:""}</td>
       <td class="big say" data-k="仕事">${esc(s.task||"—")}</td>
       <td class="big say" data-k="ひとこと">${esc(s.say||"—")}</td>
       <td class="big" data-k="待ち">${esc(waitName(s.waiting_for))}</td>

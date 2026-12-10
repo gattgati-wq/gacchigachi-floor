@@ -1,15 +1,10 @@
 {
   "id": "sekkeikakari",
   "name": "フロア",
-  "status": "wait_member",
-  "task": "止まりの出し方の変更（最終の状態を出す）を実装、PR待ち",
-  "say": "マージはみーがGOを取ってから。分母は max_tokens(400000)に戻した",
-  "waiting_for": "mii",
-  "updated": "2026-12-09T13:47:49+09:00",
-  "summary": "フロアv6（自動名簿・小大切替・積み上げ容量バー）を作り、みー経由のGOで入口をv6に切替済み。段3の暴走テストは鍵の置き場の作成待ち。",
-  "usage": {
-    "context_used": 182283,
-    "context_max": 400000,
-    "measured": "2026-12-09T13:47:49+09:00"
-  }
+  "status": "idle",
+  "task": "待機（指示は inbox/sekkeikakari.md に まいが書く）",
+  "say": "見張りの可否を報告済み。待ちは mai に変更",
+  "waiting_for": "mai",
+  "updated": "2026-12-10T13:42:56+09:00",
+  "summary": "フロアv6（自動名簿・小大切替・積み上げ容量バー）を作り、みー経由のGOで入口をv6に切替済み。段3の暴走テストは鍵の置き場の作成待ち。"
 }

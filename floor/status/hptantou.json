@@ -1,16 +1,16 @@
 {
   "id": "hptantou",
   "name": "HP作成",
-  "status": "指示1（#59→#57→#58のマージ）済。見張りは試行中",
-  "task": "#59・#57・#58 を順にマージ済み（main先頭 dde4732）。次：⑦②（滞在時間）。見張り（3分おき・send_later）を試行中",
-  "say": "見張りの結果は、フロア側 inbox/hptantou.md の報告欄に書いた",
+  "status": "待機",
+  "task": "指示3（見張りの決まり）済",
+  "say": "見張りを新ルール（15分・30分・以後1時間おき）に張り直した。新しい作業なし。",
   "waiting_for": "mii",
-  "updated": "2026-12-10T08:29:10Z",
+  "updated": "2026-12-10T13:31:36Z",
   "usage": {
     "context_used": 363997,
     "context_max": 400000,
     "output_tokens": 571178,
     "cost_usd": 87.3,
-    "measured": "2026-12-10T08:29:10Z"
+    "measured": "2026-12-10T13:31:36Z"
   }
 }

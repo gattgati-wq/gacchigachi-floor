@@ -1,11 +1,11 @@
 {
   "five_hour": {
-    "percent": 11
+    "percent": 12
   },
   "seven_day": {
     "percent": 62,
     "resets_at": 1797433200
   },
-  "measured": "2026-12-11T20:15:36+09:00",
+  "measured": "2026-12-11T20:24:07+09:00",
   "source": "親方のMacのClaude Codeが自動で書いた"
 }

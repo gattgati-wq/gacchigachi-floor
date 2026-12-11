@@ -1,16 +1,16 @@
 {
   "id": "yoyakucustom",
   "name": "予約カスタム",
-  "status": "idle",
-  "task": "引き継ぎ読了（12/7）。アプリ層は#236まで本番反映済み・次のmigrationは0109",
-  "say": "待機。一斉送信の初回テストは、みーの合図待ち",
-  "waiting_for": "",
-  "updated": "2026-12-07T22:05:00+09:00",
+  "status": "wait_member",
+  "task": "一斉送信の初回テスト：試し送りは合格。送り先リスト経由は、すぎちゃんの判断待ち",
+  "say": "判断待ち：本人を顧客登録して続けるか（推薦：登録して続ける）。受け箱は1時間おきに見ている",
+  "waiting_for": "mai",
+  "updated": "2026-12-11T08:25:00+09:00",
   "usage": {
-    "context_used": 121674,
+    "context_used": 191363,
     "context_max": 400000,
-    "output_tokens": 4782,
-    "cost_usd": 0.7021158,
-    "measured": "2026-12-07T22:05:00+09:00"
+    "output_tokens": 23884,
+    "cost_usd": 7.7155743,
+    "measured": "2026-12-11T08:25:00+09:00"
   }
 }

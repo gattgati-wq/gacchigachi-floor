@@ -1,1 +1,25 @@
-{ "approvals": [] }
+{
+  "approvals": [
+    {
+      "at": "2026-12-10T13:35:00+09:00",
+      "desk": "hptantou",
+      "what": "gacchigachi-hp-app PR #59 のマージ：スマホの書く欄の文字サイズを標準に",
+      "go": "GO❣️（すぎちゃん本人）",
+      "recorded_by": "まい"
+    },
+    {
+      "at": "2026-12-10T13:36:00+09:00",
+      "desk": "hptantou",
+      "what": "gacchigachi-hp-app PR #57 のマージ：アクセス解析⑦の計測の受け口＋設計メモの直し",
+      "go": "GO❣️（すぎちゃん本人）",
+      "recorded_by": "まい"
+    },
+    {
+      "at": "2026-12-10T13:36:30+09:00",
+      "desk": "hptantou",
+      "what": "gacchigachi-hp-app PR #58 のマージ：圧縮・セッション替えの時に最初に読むもの（文書）",
+      "go": "GO❣️（すぎちゃん本人）",
+      "recorded_by": "まい"
+    }
+  ]
+}

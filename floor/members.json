@@ -3,19 +3,28 @@
     {
       "id": "mii",
       "name": "みー",
-      "role": "社長代理",
+      "role": "伝達・PM",
       "seat": "center",
-      "title": "社長代理",
+      "title": "みー",
       "group": "フロア"
     },
     {
       "id": "koukichi",
-      "name": "ガネチ",
+      "name": "予約システム",
       "role": "開発",
       "seat": "dev",
       "title": "予約システム",
       "group": "予約システム",
-      "link": "https://claude.ai/code/session_016pCuCDPQNFVh84Wyzs43en"
+      "link": "https://claude.ai/code/session_016pCuCFEiJ5GqTzRYedt5xT"
+    },
+    {
+      "id": "yoyakucustom",
+      "name": "予約カスタム",
+      "role": "アプリ層",
+      "seat": "app",
+      "title": "予約カスタム",
+      "group": "予約システム",
+      "link": "https://claude.ai/code/session_016pCuCE1Cg1m2Vm4DagU2yK"
     },
     {
       "id": "oyakata",
@@ -40,65 +49,36 @@
         },
         {
           "label": "フロア担当",
-          "url": "https://claude.ai/code/session_016pCuCGkTz3bLmWY5V8V8Jc"
+          "url": "https://claude.ai/code/session_016pCuCEbsjkmKftLM6KjoHU"
         }
       ]
     },
     {
       "id": "hptantou",
-      "name": "HP担当",
+      "name": "HP作成",
       "role": "HP制作アプリ",
       "seat": "hp",
-      "title": "HP",
+      "title": "HP作成",
       "group": "ホームページ",
-      "link": "https://claude.ai/chat/6185d902-beb7-4da0-aa78-e9f354b5f7e3"
-    },
-    {
-      "id": "ganechigamen",
-      "name": "アンプ",
-      "role": "店内ディスプレイ",
-      "seat": "gamen",
-      "title": "アンプ",
-      "group": "店内ディスプレイ",
-      "link": "https://claude.ai/code/session_016pCuCGrqDyYEKHg56CoDCg"
-    },
-    {
-      "id": "chii",
-      "name": "ガチコ",
-      "role": "文字盤",
-      "seat": "watch",
-      "title": "待受",
-      "group": "時計"
+      "link": "https://claude.ai/code/session_016pCuCFYaLTn1B3EZdbSxn8"
     },
     {
       "id": "bucho",
-      "name": "監査",
+      "name": "御局様",
       "role": "相談役",
       "seat": "bucho",
-      "title": "監査",
+      "title": "御局様",
       "group": "相談役",
       "link": "https://claude.ai/code/session_016pCuCHaUjjdFeqMWcVk9mE"
     },
     {
       "id": "ganechikun",
-      "name": "ガネチくん",
-      "role": "LINE",
+      "name": "HP観覧",
+      "role": "観覧",
       "seat": "ganechikun",
-      "title": "LINE",
+      "title": "HP観覧",
       "group": "LINE",
       "link": "https://claude.ai/code/session_016pCuCHkKKvcE3EWVu8RrCM"
-    },
-    {
-      "id": "mana",
-      "name": "まな",
-      "role": "統括（部長クローン）",
-      "seat": "mana",
-      "title": "まな 営業",
-      "group": "統括",
-      "group_order": 0,
-      "art": true,
-      "art_done": true,
-      "link": "https://claude.ai/code/session_016pCuCGdighQHtpz9M1aJuq"
     }
   ],
   "chairman": {

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フロア v6（実務）</title>
+<style>
+:root{--bg:#1b1217;--panel:#26181f;--line:#3a2630;--tx:#f3e9ee;--mu:#a8939d;--pink:#ff6fa5;--w-hand:#fff;--w-auto:rgba(255,255,255,.42);--track:#3a2630;--ok:#5fd08b;--warm:#ffb347;--hot:#ff5c6c}
+*{box-sizing:border-box}
+body{margin:0;padding:10px;font:14px/1.45 -apple-system,"Hiragino Sans","Yu Gothic",sans-serif;color:var(--tx);background:var(--bg)}
+h1{font-size:15px;margin:0}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.top .sp{flex:1}
+button{font:inherit;font-size:12px;color:var(--tx);background:var(--panel);border:1px solid var(--pink);border-radius:6px;padding:2px 10px;cursor:pointer}
+.muted{color:var(--mu);font-size:12px}
+.err{color:var(--hot)}
+.ok{color:var(--ok)}.warm{color:var(--warm)}.hot{color:var(--hot)}.old{color:#7d6b74}.ag{font-size:11px}.tg{font-size:11px;font-weight:400;white-space:nowrap}
+.bar{position:relative;display:flex;height:10px;border-radius:5px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%}
+.bar .tot{background:var(--pink)}.bar .hand{background:var(--w-hand)}.bar .auto{background:var(--w-auto)}
+.bar.stale{opacity:.4}
+.acc{display:grid;gap:6px;margin-bottom:8px}
+.acc>div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.acc .h{display:flex;justify-content:space-between;gap:8px;font-size:12px}
+.acc .bar{height:6px;margin:3px 0 1px}
+.acc.hot .bar .tot,.acc .hot-b .tot{background:var(--hot)}.acc .warm-b .tot{background:var(--warm)}.acc .ok-b .tot{background:var(--pink)}
+table{border-collapse:collapse;width:100%}
+th,td{padding:3px 6px;text-align:left;vertical-align:middle}
+th{font-size:11px;color:var(--mu);font-weight:400;border-bottom:1px solid var(--line)}
+td{border-bottom:1px solid var(--line)}
+tr.stall td{background:rgba(255,92,108,.16)}
+.nm{font-weight:700;white-space:nowrap}
+td[data-k="待ち"]{white-space:nowrap}
+.say{white-space:normal;overflow-wrap:anywhere;word-break:break-word} /* 言うこと：長い時は改行して全部出す（切り捨てない） */
+.pc{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12px}
+.cap{display:flex;align-items:center;gap:6px;min-width:130px}.cap .bar{flex:1}
+/* 小さい表示：実寸10×8cm＝約447×357px。絞る：名札・バー・総合％・止まりの印だけ */
+body.small .wrap{max-width:447px}
+body.small .big{display:none}
+body.small td,body.small th{padding:2px 5px;font-size:12px}
+body.large .cap{min-width:440px}
+body.small .cap{min-width:0}
+body.small td.nm{width:1%}
+body.small td.capcell{width:99%}
+body.small .stbadge{display:none}
+body.small .bar{height:8px}
+body.small .acc{grid-template-columns:1fr 1fr}
+body.small .acc>div{padding:3px 6px}
+/* 大きい表示：札・言うこと・待ち・更新・内訳・凡例 */
+body.large .small-only{display:none}
+.stbadge{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px;white-space:nowrap}
+.bd{font-size:11px;color:var(--mu);margin-top:2px}
+.legend{margin-top:12px;padding:8px 10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:12px}
+.legend h2{font-size:13px;margin:0 0 6px}
+.legend .it{display:flex;gap:6px;align-items:center;margin:2px 0}
+.sw{display:inline-block;width:14px;height:10px;border-radius:3px;flex:none}
+.sw.tot{background:var(--pink)}.sw.hand{background:var(--w-hand)}.sw.auto{background:var(--w-auto)}.sw.free{background:var(--track)}
+</style>
+</head>
+<body class="small">
+<div class="wrap">
+<div class="top"><h1>フロア</h1><span id="at" class="muted"></span><span class="sp"></span><button id="rf" type="button">更新</button></div>
+<div class="acc" id="acc"></div>
+<table><thead><tr><th>名札</th><th class="big">状態</th><th class="big">仕事</th><th class="big">ひとこと</th><th class="big">待ち</th><th class="big">更新</th><th class="capcell">容量</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="legend big" id="legend"></div>
+<p class="muted big">開いた時と更新ボタンの時だけ、GitHub の main のファイルを読み直す。容量は各自の自己申告（無ければ「未計測」）。</p>
+</div>
+<script>
+/* 設定 */
+const RAW="https://raw.githubusercontent.com/gattgati-wq/gacchigachi-floor/main/floor";
+const API="https://api.github.com/repos/gattgati-wq/gacchigachi-floor/contents/floor/status?ref=main"; /* 名簿＝状態ファイルの一覧（ここから自動で作る） */
+const HIDE_DONE_MS=3*86400e3;   /* 待機・完了で、これだけ更新なし＝名札から外れる（目安・要調整） */
+const HIDE_ACTIVE_MS=7*86400e3; /* 作業中・待ちで、これだけ更新なし＝外れる（止まりは目立たせたいので長め） */
+const LISTTTL=5*60e3;           /* 一覧の取り直し間隔（GitHub API の回数制限＝未認証で1時間60回に収める） */
+/* 名札に出さない子（すぎちゃん決定・2026-12-07）。ファイルは消さず、表示からだけ外す。IDで指定（名前が変わっても外れたまま）
+   oyakata＝親方（自分の容量が測れん）／mii＝みー（容量は「みーの命」で見る）／bucho＝御局様・mana＝まな（アーカイブ済み）。HP観覧（ganechikun）は現役なので出す
+   ※「待ち」の呼び名の引き当てには、外した子の名前も使う */
+const HIDDEN_IDS=["oyakata","mii","bucho","mana"];
+const STALL_MS=6*3600e3;      /* 作業中・待ちで、これだけ更新なし＝止まり */
+const OLD_MS=24*3600e3;       /* 全体枠（5時間・週間）：測った時刻がこれより古い＝灰色 */
+const CAP_STALE_MS=2*3600e3;  /* 各自の容量：2時間より古い＝灰色＋「◯時間前」 */
+const dayStartJST=()=>{const J=9*3600e3;return Math.floor((Date.now()+J)/864e5)*864e5-J}; /* 今日の0:00（日本時間） */
+const ago=ms=>{const m=Math.round((Date.now()-ms)/6e4);return m<60?`${m}分前`:`${Math.round(m/60)}時間前`};
+const LABEL={working:"作業中",wait_light:"許可待ち（軽）",wait_heavy:"許可待ち（重）",wait_member:"人待ち",idle:"待機",done:"完了"};
+const ORDER={wait_light:0,wait_heavy:0,wait_member:0,working:1,idle:2,done:3};
+
+/* 待ち：ローマ字のIDではなく日本語の呼び名で出す（すぎちゃん決定）。※「こー吉」「ちぃ」の呼称は封印（2026-12-06）＝「予約システム」「待受」など担当名（名簿の title）で出す。表に無いIDは、名簿の名前→無ければそのまま */
+const WAITNAME={kaicho:"社長",sugi:"社長",sugichan:"社長",mi:"みー",mii:"みー",oyakata:"親方"};
+let MEM={};
+const waitName=v=>{ if(!v) return "—"; return String(v).split(/[,、\s]+/).filter(Boolean).map(x=>WAITNAME[x]||(MEM[x]&&MEM[x].name)||x).join("・") };
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const t=ms=>new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}).format(ms);
+const left=ms=>{const m=Math.round(ms/60e3);return m<60?`${m}分`:m<1440?`${Math.floor(m/60)}時間${m%60}分`:`${Math.floor(m/1440)}日${Math.floor(m%1440/60)}時間`};
+const get=u=>fetch(u+(u.includes("?")?"&":"?")+"_="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
+const stalled=s=>s&&/^(working|wait_)/.test(s.status)&&Date.now()-Date.parse(s.updated)>=STALL_MS;
+
+/* 容量バーのカテゴリ（Claude Code のコンテキスト表示がモデル）。
+   色の決め（すぎちゃん）：濃い白＝すぎちゃん本人の手動由来／薄い白＝自動（システム由来）。
+   どのカテゴリがどちらかは未決（案）。ここを直せば凡例・バーに反映される */
+const CATS={
+  system_prompt:["システムプロンプト","auto"],system_tools:["システムツール","auto"],
+  autocompact_buffer:["自動圧縮用バッファ","auto"],since_last:["前回の更新以降","auto"],
+  messages:["メッセージ","hand"],skills:["Skills","hand"],memory_files:["メモリファイル","hand"],
+  mcp_tools:["MCPツール","hand"],mcp_instructions:["MCPサーバーの指示","hand"],custom_agents:["カスタムエージェント","hand"]
+};
+const catOf=k=>CATS[k]||[k+"（分類未決）","auto"];
+
+/* 各自の容量：status の usage（context_used / context_max）。無い・書式が違う＝未計測。
+   内訳 usage.breakdown（{カテゴリ:トークン数}）があればカテゴリ別の積み上げ。無ければ合計だけ（ピンク）。推測の数字は出さない */
+function cap(s){
+  const u=s&&s.usage;
+  if(!u||typeof u.context_used!=="number"||typeof u.context_max!=="number"||u.context_max<=0) return `<span class="old">未計測</span>`;
+  const m=u.measured?Date.parse(u.measured):NaN;
+  /* 出し分け（すぎちゃん→みー決定 2026-12-08）：時刻なし・前日（今日の0:00より前）の測定＝数字を出さず「未計測（昨日）」／2時間より古い＝灰色＋「◯時間前」／2時間以内＝普通 */
+  if(isNaN(m)) return `<span class="old">未計測</span>`;
+  if(m<dayStartJST()) return `<span class="old">未計測（昨日）</span><div class="muted big">${t(m)}の測定</div>`;
+  const p=Math.min(100,Math.round(u.context_used/u.context_max*100));
+  const old=Date.now()-m>CAP_STALE_MS;
+  const c=old?"old":p>=80?"hot":p>=60?"warm":"";
+  const b=u.breakdown&&typeof u.breakdown==="object"?Object.entries(u.breakdown).filter(([,v])=>typeof v==="number"&&v>0):[];
+  const segs=b.length?b.map(([k,v])=>`<i class="${catOf(k)[1]}" style="width:${Math.min(100,v/u.context_max*100)}%" title="${esc(catOf(k)[0])}"></i>`).join(""):`<i class="tot" style="width:${p}%"></i>`;
+  const bd=b.length?`<div class="bd big">${b.map(([k,v])=>`${esc(catOf(k)[0])} ${Math.round(v/u.context_max*100)}%`).join(" ／ ")}</div>`:"";
+  return `<div class="cap"><div class="bar${old?" stale":""}">${segs}</div><span class="pc ${c}">${p}%${old?` <span class="ag">${ago(m)}</span>`:""}</span></div>${bd}<div class="muted big">${t(m)}${old?`（${ago(m)}）`:""}</div>`;
+}
+
+/* Claude全体の枠（5時間・週間）：総合は Claude の利用状況画面の％をそのまま使う（計算し直さない）。
+   ％が書いてあればバー＋％、無ければ状態の色＋リセットまでの残り時間だけ。
+   正本は status/_account.json（書くのは まな）。無い時は status/usage.json（v4 の盤の置き場）を読む。どちらも無ければ未計測 */
+function win(name,w,measured){
+  if(!w) return `<div class="old"><div class="h"><b>${name}</b><span>未計測</span></div></div>`;
+  let st=w.status, reset=w.resets_at!=null?w.resets_at*1000:Date.parse(w.resetAt||"");
+  const pct=typeof w.percent==="number"?w.percent:typeof w.usedPercent==="number"?w.usedPercent:null;
+  if(!st&&pct!=null) st=pct>=100?"rejected":pct>=80?"allowed_warning":"allowed";
+  const m=Date.parse(w.measured||measured||"");
+  const old=!m||Date.now()-m>OLD_MS||(reset&&reset<Date.now());
+  const c=old?"old":st==="allowed"?"ok":st==="allowed_warning"?"warm":st?"hot":"old";
+  const word={allowed:"使える",allowed_warning:"残り少ない",rejected:"上限"}[st]||st||"状態不明";
+  const r=reset?(reset>Date.now()?`リセットまで ${left(reset-Date.now())}`:"リセット時刻を過ぎた"):"リセット時刻 不明";
+  const bar=pct!=null?`<div class="bar ${c}-b${old?" stale":""}"><i class="tot" style="width:${Math.min(100,pct)}%"></i></div>`:"";
+  return `<div class="${c}"><div class="h"><b>${name}</b><span>${pct!=null?pct+"% 使用"+(st==="allowed"?"":" ／ "+esc(word)):esc(word)}${old?"（古い）":""}</span></div>${bar}<div class="muted big">${r}${m?` ／ 測定 ${t(m)}`:""}${old?"（古い）":""}</div></div>`;
+}
+function acc(a,u){
+  if(a) return win("5時間枠",a.five_hour,a.measured)+win("週間枠",a.seven_day,a.measured);
+  if(u) return win("5時間枠",u.session5h&&u.session5h.enabled?u.session5h:null,u.updatedAt)+win("週間枠",u.weekly&&u.weekly.enabled?u.weekly:null,u.updatedAt);
+  return win("5時間枠",null)+win("週間枠",null);
+}
+function legend(){
+  const g=k=>Object.values(CATS).filter(c=>c[1]===k).map(c=>c[0]).join("・");
+  return `<h2>バーの色</h2>
+  <div class="it"><span class="sw hand"></span><b>濃い白</b>＝すぎちゃん本人の手動由来：${esc(g("hand"))}</div>
+  <div class="it"><span class="sw auto"></span><b>薄い白</b>＝自動（システム由来）：${esc(g("auto"))}</div>
+  <div class="it"><span class="sw tot"></span><b>ピンク</b>＝合計のみ（内訳がまだ取れていない子）</div>
+  <div class="it"><span class="sw free"></span><b>暗い所</b>＝空き容量</div>
+  <div class="muted">どのカテゴリがどちらの白かは、仮の振り分け（未決）。内訳は取れる子から順に出す。</div>`;
+}
+
+/* 表示の切替：窓の幅で自動。ボタンは無い。幅が LARGE_W 以上（最大化など）→ 詳細、未満（実寸10×8cm≒447×357px）→ 絞る */
+const LARGE_W=700;
+function fit(){document.body.className=window.innerWidth>=LARGE_W?"large":"small"}
+window.addEventListener("resize",fit);fit();
+
+/* 名簿の作り方：floor/status/ の *.json の一覧（先頭が _ のもの・usage.json は除く）。
+   一覧は GitHub の API から。取れない時は、前回の一覧（この端末に記憶）→ members.json の順で代わりにする */
+let LIST={at:0,ids:null};
+async function listIds(base){
+  if(LIST.ids&&Date.now()-LIST.at<LISTTTL) return LIST.ids;
+  let ids=null;
+  try{
+    const r=await fetch(API,{cache:"no-store"});
+    if(r.ok){ const j=await r.json(); if(Array.isArray(j)) ids=j.filter(f=>f.type==="file"&&/\.json$/.test(f.name)&&!f.name.startsWith("_")&&f.name!=="usage.json").map(f=>f.name.replace(/\.json$/,"")); }
+  }catch(e){}
+  if(ids&&ids.length){ LIST={at:Date.now(),ids}; try{localStorage.setItem("floorIds",JSON.stringify(ids))}catch(e){} return ids; }
+  try{ const c=JSON.parse(localStorage.getItem("floorIds")||"null"); if(Array.isArray(c)&&c.length) return c }catch(e){}
+  const mem=await get(base+"/members.json"); if(mem&&mem.members) return mem.members.map(m=>m.id);
+  throw 0;
+}
+async function load(base){
+  const ids=await listIds(base);
+  const mem=await get(base+"/members.json");   /* 名前が無い古いファイル用の代わり。無くてもよい */
+  const old=Object.fromEntries(((mem&&mem.members)||[]).map(m=>[m.id,m]));
+  const st=await Promise.all(ids.map(id=>get(`${base}/status/${id}.json`).then(x=>x||(base!==RAW?get(`${RAW}/status/${id}.json`):null))));
+  const [a,u]=await Promise.all([get(base+"/status/_account.json").then(x=>x||(base!==RAW?get(RAW+"/status/_account.json"):null)),get(base+"/status/usage.json")]);
+  /* 名札＝子が状態ファイルに書いた name。無い時だけ名簿の名前、それも無ければID */
+  const all=ids.map((id,i)=>({id,s:st[i],name:(st[i]&&st[i].name)||(old[id]&&(old[id].name||old[id].title))||id}));
+  return {all,a,u};
+}
+/* 名札に出すか：更新が古い子は自動で外す（日数は上の定数）。更新日時が読めない子も外す */
+function visible(s,id){
+  if(HIDDEN_IDS.includes(id)) return false;
+  if(!s) return false;
+  const age=Date.now()-Date.parse(s.updated);
+  if(!isFinite(age)) return false;
+  return age<(/^(working|wait_)/.test(s.status)?HIDE_ACTIVE_MS:HIDE_DONE_MS);
+}
+async function refresh(){
+  document.getElementById("at").textContent="読み込み中…";
+  let d=null;
+  for(const b of location.protocol==="file:"?[RAW]:["..",RAW]){ try{d=await load(b);break}catch(e){} }
+  if(!d){ const e=document.getElementById("at"); e.textContent="読み込めんかった（前の表示のまま）"; e.className="err"; return }
+  document.getElementById("acc").innerHTML=acc(d.a,d.u);
+  MEM=Object.fromEntries(d.all.map(x=>[x.id,x]));
+  const rows=d.all.filter(x=>visible(x.s,x.id)).sort((x,y)=>(stalled(y.s)-stalled(x.s))||((ORDER[x.s.status]??4)-(ORDER[y.s.status]??4))||x.name.localeCompare(y.name,"ja"));
+  /* どの経路で名簿を作っても、描画の直前で必ず HIDDEN_IDS を弾く（念のための二重チェック） */
+  rows.splice(0,rows.length,...rows.filter(x=>!HIDDEN_IDS.includes(x.id)));
+  document.getElementById("legend").innerHTML=legend();
+  document.getElementById("rows").innerHTML=rows.map(({id,s,name})=>{
+    const sl=stalled(s);
+    /* 最終の状態（すぎちゃん決定 2026-12-09）：0:00（日本時間）より前に更新が止まった子は、ファイルの状態＝その子の最終。
+       止まりの印で状態を隠さず、「空き（終わって空いている）」か「途中で止まり」かを一目で分けて出す。状態ファイルの書き方は変えない */
+    const upd=Date.parse(s.updated), prev=!isNaN(upd)&&upd<dayStartJST();
+    const open=/^(done|idle)$/.test(s.status)&&prev;   /* 最終が 完了／待機 ＝ 空いている */
+    const fin=prev&&(open||sl)?"最終：":"";
+    const tag=open?`<span class="ok free">空き</span>`:sl?`<span class="hot">⚠止まり：${esc(LABEL[s.status]||s.status)}</span>`:"";
+    return `<tr class="${sl?"stall":open?"openrow":""}"><td class="nm" data-k="名札">${esc(name)}${tag?` <span class="tg">${tag}</span>`:""}</td>
+      <td class="big" data-k="状態"><span class="stbadge">${fin}${esc(LABEL[s.status]||s.status)}</span>${open?` <span class="ok">空き</span>`:sl?` <span class="hot">途中で止まり</span>`:""}</td>
+      <td class="big say" data-k="仕事">${esc(s.task||"—")}</td>
+      <td class="big say" data-k="ひとこと">${esc(s.say||"—")}</td>
+      <td class="big" data-k="待ち">${esc(waitName(s.waiting_for))}</td>
+      <td class="big" data-k="更新">${s.updated?t(Date.parse(s.updated)):"—"}</td>
+      <td class="capcell" data-k="容量">${cap(s)}</td></tr>`}).join("");
+  const e=document.getElementById("at"); e.className="muted"; e.textContent=t(Date.now());
+}
+document.getElementById("rf").addEventListener("click",refresh);
+refresh(); /* 読み直しは、起動した時と更新ボタンの時だけ（毎分の自動はしない。すぎちゃん最終決定 2026-12-07） */
+</script>
+</body>
+</html>

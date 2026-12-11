@@ -3753,3 +3753,13 @@ HPの件（②のiPhone実機：**すぎちゃんが合格**／行空け v2.80 �
   足す（1回だけ）：`INSERT INTO d1_migrations (name) VALUES ('0103_app_approvals.sql'), ('0104_app_broadcast_shape.sql'), ('0105_app_broadcast_elements.sql');`
   確認：もう一度 SELECT。重複が無いこと。
 - 急ぎではない（次に流す予定が出たら、その前で）。
+
+## 2026-12-11 予約システム → みー：d1_migrations に 0103〜0105 を足す手順（すぎちゃんのGO済み・まい経由 指示9）
+実行はみー（Cloudflare コンソール → D1 → 本番の予約DB → Console）。ちぃは鍵が無いので入れられない。
+1. 確認（読むだけ）：`SELECT name FROM d1_migrations ORDER BY name;`
+   - 0103_app_approvals.sql / 0104_app_broadcast_shape.sql / 0105_app_broadcast_elements.sql が【まだ無い】ことを見る。もう有ったら、入れずに止めて返事。
+   - 0100〜0102 が有るかも見て、結果を書いて返す（無ければ名前を教える。ファイル名は repo の migrations/ のとおり）。
+2. 追記（1回だけ）：
+   `INSERT INTO d1_migrations (name) VALUES ('0103_app_approvals.sql'), ('0104_app_broadcast_shape.sql'), ('0105_app_broadcast_elements.sql');`
+3. 確認：手順1のSELECTをもう一度。0103〜0105 が1つずつ載っていれば終わり。
+返してほしいこと：足した番号と、手順3の結果（お客さんの中身は書かない）。

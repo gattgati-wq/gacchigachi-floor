@@ -2,15 +2,15 @@
   "id": "hptantou",
   "name": "HP作成",
   "status": "待機",
-  "task": "指示5・6（VIEWS作成に必要なこと）済",
-  "say": "KV VIEWSの作り方・必要な情報を報告欄に書いた。VIEWSのIDが来たらwrangler.tomlに入れるPRを作る。⑦第2段は指示待ち。",
+  "task": "⑦第2段PR#60（ドラフト）できた。マージ待ち（本人GO・VIEWS・監査）",
+  "say": "お金・公開中HPに関わる所は許可待ち。見張りは止めた（まいの新ルール）",
   "waiting_for": "mii",
-  "updated": "2026-12-11T00:13:54Z",
+  "updated": "2026-12-11T08:29:09Z",
   "usage": {
     "context_used": 363997,
     "context_max": 400000,
     "output_tokens": 571178,
     "cost_usd": 87.3,
-    "measured": "2026-12-11T00:13:54Z"
+    "measured": "2026-12-11T08:29:09Z"
   }
 }

@@ -1,10 +1,10 @@
 {
   "id": "ganechikun",
   "name": "HP観覧",
-  "status": "wait_member",
+  "status": "wait_heavy",
   "task": "観覧の取りまとめ",
-  "say": "見張り中。実装待ち",
-  "summary": "LINEデスク兼、観覧者の表示の取りまとめ。伝達役はまい。見張りは1時間おき。⑦の実装はHP作成が進める。判断待ち：すぎちゃん3件（報告2に記載）。送信・配信は許可が出てから。",
-  "waiting_for": "hptantou",
-  "updated": "2026-12-11T09:38:00+09:00"
+  "say": "GO❣待ち:説明書PR211",
+  "summary": "ちぃルール反映PR #211(draft)。ルール変更マージはGO❣待ち。観覧の何日・案内・道筋画面は返事待ち。見張りは廃止、窓口はちぃ。",
+  "waiting_for": "sugi",
+  "updated": "2026-12-12T12:01:29+09:00"
 }

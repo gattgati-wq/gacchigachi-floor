@@ -1,10 +1,10 @@
 {
   "id": "ganechikun",
   "name": "HP観覧",
-  "status": "wait_heavy",
-  "task": "観覧の取りまとめ",
-  "say": "GO❣待ち:説明書PR211",
-  "summary": "ちぃルール反映PR #211(draft)。ルール変更マージはGO❣待ち。観覧の何日・案内・道筋画面は返事待ち。見張りは廃止、窓口はちぃ。",
-  "waiting_for": "sugi",
-  "updated": "2026-12-12T12:01:29+09:00"
+  "status": "done",
+  "task": "観覧の取りまとめ（終了）",
+  "say": "終了:HPプロジェクトへ移行",
+  "summary": "ホームページの仕事は、プロジェクト「ガっチガチHP」へ移った。引継ぎ書＝floor/desks/hp-kanran/HANDOVER.md。LINEデスクの持ち主は未確認。",
+  "waiting_for": "",
+  "updated": "2026-12-23T12:51:02+09:00"
 }
